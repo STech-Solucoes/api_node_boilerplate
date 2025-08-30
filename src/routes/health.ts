@@ -1,4 +1,4 @@
-const express = require("express");
+import express, { Request, Response } from "express";
 const router = express.Router();
 
 /**
@@ -18,8 +18,8 @@ const router = express.Router();
  *                   type: string
  *                   example: ok
  */
-router.get("/health", (req, res) => {
+router.get("/health", (req: Request, res: Response) => {
   res.json({ status: "ok" });
 });
 
-module.exports = router;
+export default router;

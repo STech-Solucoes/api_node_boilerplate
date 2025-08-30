@@ -1,8 +1,7 @@
-const express = require("express");
-const routes = require("./routes");
-
-const swaggerUi = require("swagger-ui-express");
-const swaggerJSDoc = require("swagger-jsdoc");
+import express from "express";
+import routes from "./routes";
+import swaggerUi from "swagger-ui-express";
+import swaggerJSDoc from "swagger-jsdoc";
 
 const url = process.env.BASE_URL || "http://localhost:3000";
 
@@ -23,7 +22,7 @@ const swaggerDefinition = {
 
 const options = {
   swaggerDefinition,
-  apis: ["./src/routes/*.js"], // Documenta rotas
+  apis: ["./src/routes/*.ts"], // Documenta rotas
 };
 
 const swaggerSpec = swaggerJSDoc(options);
@@ -34,4 +33,4 @@ app.use(express.json());
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(routes);
 
-module.exports = app;
+export default app;
